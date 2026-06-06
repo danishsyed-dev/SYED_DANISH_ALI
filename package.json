@@ -4,6 +4,8 @@
   "description": "A modern, responsive portfolio website showcasing my skills as an AI/ML enthusiast, embedded systems developer, and software engineer.",
   "main": "tailwind.config.js",
   "scripts": {
+    "build": "tailwindcss -i ./input.css -o ./css/styles.css --minify",
+    "watch": "tailwindcss -i ./input.css -o ./css/styles.css --watch",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

@@ -10,6 +10,7 @@ module.exports = {
         "accent-orange": "#E67E22",
         "accent-green": "#a3d9a5",
         "accent-yellow": "#f1c40f",
+        "accent-red": "#e74c3c",
         "primary": "#904800",
         "surface": "#f8f7ee",
         "on-surface": "#000000",
