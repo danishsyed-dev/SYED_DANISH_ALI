@@ -37,6 +37,17 @@
 
   <!-- Main Stylesheet (Compiled via Tailwind CLI) -->
   <link rel="stylesheet" href="css/styles.css?v=1.1" />
+  <!-- Social button brand-color hovers -->
+  <style>
+    .btn-social { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease; }
+    .btn-social:hover { transform: translate(2px, 2px); box-shadow: none; }
+    .btn-social-email:hover  { background-color: #EA4335; border-color: #EA4335; color: #fff; }
+    .btn-social-github:hover { background-color: #24292e; border-color: #24292e; color: #fff; }
+    .btn-social-linkedin:hover { background-color:#0A66C2; border-color: #0A66C2; color: #fff; }
+    .btn-social-rg:hover     { background-color: #00b2a0; border-color: #00b2a0; color: #fff; }
+    .btn-social-rg:hover .fa-researchgate { color: #000; }
+    .btn-social-orcid:hover  { background-color: #a6ce39; border-color: #a6ce39; color: #000; }
+  </style>
 </head>
 
 <body class="selection:bg-accent-yellow/50 overflow-x-hidden w-full relative">
@@ -81,7 +92,7 @@
           href="#blog">BLOG</a>
         <div class="p-6 flex justify-center">
           <button id="openResumeModalMobile"
-            class="bg-accent-yellow px-8 py-4 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-transform btn-press w-full uppercase">
+            class="bg-accent-yellow px-8 py-4 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-transform btn-press w-full uppercase">
             Resume
           </button>
         </div>
@@ -119,23 +130,28 @@
           </p>
 
           <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 w-full max-w-3xl">
-            <a class="flex items-center justify-center gap-2 py-4 border-2 border-black bg-white font-headline font-bold text-xs uppercase hover:bg-parchment-dark transition-colors shadow-hard"
+            <!-- Email — Outlook blue -->
+            <a class="btn-social btn-social-email flex items-center justify-center gap-2 py-4 border-2 border-black bg-white text-black font-headline font-bold text-xs uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
               href="mailto:knightdanish@outlook.com">
               <span class="material-symbols-outlined text-lg">mail</span> email
             </a>
-            <a class="flex items-center justify-center gap-2 py-4 border-2 border-black bg-white font-headline font-bold text-xs uppercase hover:bg-parchment-dark transition-colors shadow-hard"
+            <!-- GitHub — dark charcoal -->
+            <a class="btn-social btn-social-github flex items-center justify-center gap-2 py-4 border-2 border-black bg-white text-black font-headline font-bold text-xs uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
               href="https://github.com/danishsyed-dev" target="_blank">
               <i class="fa-brands fa-github text-lg"></i> github
             </a>
-            <a class="flex items-center justify-center gap-2 py-4 border-2 border-black bg-white font-headline font-bold text-xs uppercase hover:bg-parchment-dark transition-colors shadow-hard"
+            <!-- LinkedIn — LinkedIn blue -->
+            <a class="btn-social btn-social-linkedin flex items-center justify-center gap-2 py-4 border-2 border-black bg-white text-black font-headline font-bold text-xs uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
               href="https://www.linkedin.com/in/syed-danish-ali-70b36334a/" target="_blank">
               <span class="material-symbols-outlined text-lg">work</span> linkedin
             </a>
-            <a class="flex items-center justify-center gap-2 py-4 border-2 border-black bg-white font-headline font-bold text-xs uppercase hover:bg-parchment-dark transition-colors shadow-hard"
+            <!-- ResearchGate — teal -->
+            <a class="btn-social btn-social-rg flex items-center justify-center gap-2 py-4 border-2 border-black bg-white text-black font-headline font-bold text-xs uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
               href="https://www.researchgate.net/profile/Syed-Danish-Ali?ev=hdr_xprf" target="_blank">
               <i class="fa-brands fa-researchgate text-lg"></i> researchgate
             </a>
-            <a class="flex items-center justify-center gap-2 py-4 border-2 border-black bg-white font-headline font-bold text-xs uppercase hover:bg-parchment-dark transition-colors shadow-hard"
+            <!-- ORCID — lime green -->
+            <a class="btn-social btn-social-orcid flex items-center justify-center gap-2 py-4 border-2 border-black bg-white text-black font-headline font-bold text-xs uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
               href="https://orcid.org/0009-0000-3010-0027" target="_blank">
               <i class="fa-brands fa-orcid text-lg"></i> orcid
             </a>
@@ -744,7 +760,21 @@
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
-            <!-- Blog Card 1 -->
+            <!-- Blog Card 1-->
+             <a href="https://syeddanishali.me/my-blog/blog/fifa-match-outcome-predictor/"
+             target="_blank"
+              class="p-8 border-4 border-black bg-white hover:bg-accent-orange transition-colors group cursor-pointer shadow-hard relative block">
+              <div class="absolute -top-3 -right-3 w-8 h-8 bg-black border-2 border-white rotate-45"></div>
+              <h4
+                class="font-headline text-2xl font-black mb-4 leading-tight hover:text-white group-hover:underline underline-offset-4">
+                FIFA Match Outcome Predictor</h4>
+             <p class="text-sm font-bold mb-6 leading-relaxed hover:text-white">A data-driven approach to predicting FIFA match outcomes using machine learning.</p>
+             <div class="flex flex-wrap gap-2 mt-auto">
+                <span class="text-[10px] font-mono font-black border-2 border-black px-2 hover:border-white hover:text-white">#Python</span>
+                <span class="text-[10px] font-mono font-black border-2 border-black px-2 hover:border-white hover:text-white">#ML</span>
+             </div>
+             </a>
+            <!-- Blog Card 2 -->
             <a href="https://syeddanishali.me/my-blog/blog/relaycontext-a-cli-tool-for-ai-coding-context-persistence/"
               target="_blank"
               class="p-8 border-4 border-black bg-white hover:bg-accent-yellow transition-colors group cursor-pointer shadow-hard relative block">
@@ -759,7 +789,7 @@
               </div>
             </a>
 
-            <!-- Blog Card 2 -->
+            <!-- Blog Card 3 -->
             <a href="https://syeddanishali.me/my-blog/blog/ml-income-predictor/" target="_blank"
               class="p-8 border-4 border-black bg-white hover:bg-accent-green transition-colors group cursor-pointer shadow-hard relative block">
               <div class="absolute -top-3 -right-3 w-8 h-8 bg-black border-2 border-white rotate-45"></div>
@@ -773,7 +803,12 @@
               </div>
             </a>
 
-            <!-- Blog Card 3 -->
+          </div>
+
+          <!-- Hidden extra blog cards (4-7) — single collapsible block -->
+          <div id="blogExtra" class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8 pt-4 overflow-hidden" style="max-height:0;opacity:0;transition:max-height 0.5s ease,opacity 0.4s ease;">
+
+            <!-- Blog Card 4 -->
             <a href="https://syeddanishali.me/my-blog/blog/dynamic-pricing-ml-system/" target="_blank"
               class="p-8 border-4 border-black bg-white hover:bg-accent-orange transition-colors group cursor-pointer shadow-hard relative block">
               <div class="absolute -top-3 -right-3 w-8 h-8 bg-black border-2 border-white rotate-45"></div>
@@ -790,7 +825,7 @@
               </div>
             </a>
 
-            <!-- Blog Card 4 -->
+            <!-- Blog Card 5 -->
             <a href="https://syeddanishali.me/my-blog/blog/food-extractor/" target="_blank"
               class="p-8 border-4 border-black bg-white hover:bg-accent-yellow transition-colors group cursor-pointer shadow-hard relative block">
               <div class="absolute -top-3 -right-3 w-8 h-8 bg-black border-2 border-white rotate-45"></div>
@@ -803,7 +838,7 @@
               </div>
             </a>
 
-            <!-- Blog Card 5 -->
+            <!-- Blog Card 6 -->
             <a href="https://syeddanishali.me/my-blog/blog/building-rag-system-fastapi/" target="_blank"
               class="p-8 border-4 border-black bg-white hover:bg-accent-green transition-colors group cursor-pointer shadow-hard relative block">
               <div class="absolute -top-3 -right-3 w-8 h-8 bg-black border-2 border-white rotate-45"></div>
@@ -817,7 +852,7 @@
               </div>
             </a>
 
-            <!-- Blog Card 6 -->
+            <!-- Blog Card 7 -->
             <a href="https://syeddanishali.me/my-blog/blog/comparing-ml-models-cancer-prediction/" target="_blank"
               class="p-8 border-4 border-black bg-white hover:bg-accent-orange transition-colors group cursor-pointer shadow-hard relative block">
               <div class="absolute -top-3 -right-3 w-8 h-8 bg-black border-2 border-white rotate-45"></div>
@@ -835,9 +870,39 @@
             </a>
 
           </div>
-          <div class="mt-8 text-center">
+
+          <div class="mt-8 flex flex-col items-center gap-4">
+            <!-- Toggle show/collapse extra posts -->
+            <button id="blogToggleBtn" onclick="(function(){
+              var extra = document.getElementById('blogExtra');
+              var btn = document.getElementById('blogToggleBtn');
+              var expanded = extra.dataset.expanded === 'true';
+              if (!expanded) {
+                extra.style.maxHeight = (extra.scrollHeight + 16) + 'px';
+                extra.style.opacity = '1';
+                extra.dataset.expanded = 'true';
+                btn.innerHTML = 'COLLAPSE &nbsp;&#9650;';
+                setTimeout(function() {
+                  if (extra.dataset.expanded === 'true') {
+                    extra.style.overflow = 'visible';
+                    extra.style.maxHeight = 'none';
+                  }
+                }, 520);
+              } else {
+                extra.style.overflow = 'hidden';
+                extra.style.maxHeight = extra.scrollHeight + 'px';
+                requestAnimationFrame(function() {
+                  extra.style.maxHeight = '0';
+                  extra.style.opacity = '0';
+                });
+                extra.dataset.expanded = 'false';
+                btn.innerHTML = 'SHOW MORE POSTS &nbsp;&#9660;';
+              }
+            })()" class="min-w-[220px] text-center bg-white text-black px-8 py-4 border-4 border-black font-headline font-black text-sm uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-transform btn-press">
+              SHOW MORE POSTS &nbsp;&#9660;
+            </button>
             <a href="https://syeddanishali.me/my-blog/" target="_blank"
-              class="inline-block bg-black text-white px-8 py-4 border-2 border-black font-headline font-black text-sm uppercase shadow-[6px_6px_0px_0px_rgba(230,126,34,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-transform btn-press">
+              class="min-w-[220px] text-center bg-black text-white px-8 py-4 border-2 border-black font-headline font-black text-sm uppercase shadow-[6px_6px_0px_0px_rgba(230,126,34,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-transform btn-press">
               VIEW ALL POSTS
             </a>
           </div>
@@ -859,7 +924,7 @@
                 <span class="material-symbols-outlined">description</span> VIEW_RESUME
               </button>
               <a href="mailto:knightdanish@outlook.com"
-                class="bg-white text-black px-8 py-4 border-4 border-black font-headline font-black text-sm uppercase shadow-hard hover:bg-parchment-dark transition-colors btn-press flex items-center justify-center gap-2">
+                class="bg-white text-black px-8 py-4 border-4 border-black font-headline font-black text-sm uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-transform btn-press flex items-center justify-center gap-2">
                 <span class="material-symbols-outlined">mail</span> SEND_ENQUIRY
               </a>
             </div>
@@ -887,10 +952,9 @@
             </a>
             <a href="https://www.researchgate.net/profile/Syed-Danish-Ali" target="_blank"
               class="p-6 border-4 border-black bg-white shadow-hard flex flex-col items-center text-center group hover:bg-black group-hover:!text-white transition-colors">
-              <span
-                class="material-symbols-outlined text-4xl text-black mb-4 group-hover:!text-white group-hover:scale-110 transition-transform">science</span>
+              <i class="fa-brands fa-researchgate text-4xl text-black mb-4 group-hover:!text-white group-hover:scale-110 transition-transform"></i>
               <h4 class="font-headline font-black uppercase text-sm mb-1 group-hover:!text-white">ResearchGate</h4>
-              <p class="text-[10px] font-mono font-bold">Check Out My Research</p>
+              <p class="text-[10px] font-mono font-bold group-hover:!text-white">Check Out My Research</p>
             </a>
           </div>
         </div>
