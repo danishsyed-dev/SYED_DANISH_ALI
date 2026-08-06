@@ -308,443 +308,579 @@
 
       <!-- Projects Section -->
       <section class="max-w-7xl mx-auto px-6 py-24" id="projects">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-4">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-10 gap-6">
           <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="px-3 py-1 bg-black text-white text-xs font-mono font-bold uppercase tracking-widest border border-black shadow-hard">16 Active Projects</span>
+              <span class="text-sm font-mono font-bold text-black/60">// REPO_SHOWCASE</span>
+            </div>
             <h2 class="font-headline text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter break-words">
               PROJECT_REPO</h2>
             <div class="h-2 w-48 bg-accent-green mt-2"></div>
-            <p class="plain-english mt-4 text-lg font-medium text-black/70 max-w-xl"
-              style="text-transform:none;letter-spacing:normal;">Things I've built — from AI that predicts prices to
-              tools that help developers code faster.</p>
+            <p class="plain-english mt-4 text-lg font-medium text-black/70 max-w-xl">
+              Things I've built — from production AI & predictive ML pipelines to dev tools and IoT hardware.
+            </p>
+          </div>
+
+          <!-- View Mode Toggle -->
+          <div class="flex items-center gap-2 self-start lg:self-end">
+            <button id="viewCarouselBtn" class="view-toggle-btn active-view" title="Carousel View">
+              <span class="material-symbols-outlined text-lg">view_carousel</span> Carousel
+            </button>
+            <button id="viewGridBtn" class="view-toggle-btn" title="Grid View">
+              <span class="material-symbols-outlined text-lg">grid_view</span> Grid View
+            </button>
           </div>
         </div>
 
-        <!-- Carousel -->
-        <div class="carousel-viewport" id="carouselViewport">
-          <div class="carousel-track" id="carouselTrack">
-
-            <!--1. FIFA-World-Cup-Match-Outcome-Predictor-->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip" style="background: linear-gradient(to right, #a3d9a5 40%, #e74c3c 40%);"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">⚽🏆</span>
-                  <a class="text-black hover:text-accent-orange" href="https://github.com/danishsyed-dev/FIFA-World-Cup-Match-Outcome-Predictor"
-                    target="_blank"><i class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-accent-yellow/30 mb-3 self-start font-mono">📊 Sports Analytics</span>
-                <h3 class="font-headline text-3xl font-black">FIFA-World-Cup-Match-Outcome-Predictor</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Predicts FIFA World Cup match outcomes using machine learning.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">
-                  A production-grade, end-to-end Machine Learning pipeline and interactive simulation suite built to predict 
-                  international football match outcomes (Win / Draw / Loss) and simulate the FIFA World Cup 2026 using historical data, custom Elo ratings, and rolling tactical form metrics.
-                </p>
-                <div class="mt-auto pt-4 border-t-2 border-black/10 flex justify-between items-center">
-                  <div class="flex gap-2 flex-wrap">
-                    <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
-                    <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Machine Learning</span>
-                    <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Data Analysis</span>
-                    <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Data Visualization</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- 2. RelayContext -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-accent-yellow"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">🔗</span>
-                  <a class="text-black hover:text-accent-orange" href="https://github.com/danishsyed-dev/RelayContext"
-                    target="_blank"><i class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-accent-yellow/30 mb-3 self-start font-mono">🔧 Developer Tool</span>
-                <h3 class="font-headline text-3xl font-black">RelayContext</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Remembers what you were working on — so AI coding
-                  assistants don't forget between sessions.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">
-                  Node.js CLI tool that captures structured AI coding context alongside Git branches for seamless
-                  cross-session continuation.
-                </p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Node.js</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">NPM Module</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">CLI</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Git</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 3. InComeIQ -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-accent-green"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">💰</span>
-                  <a class="text-black hover:text-accent-orange" href="https://github.com/danishsyed-dev/InComeIQ"
-                    target="_blank"><i class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-accent-green/30 mb-3 self-start font-mono">🤖 Machine Learning</span>
-                <h3 class="font-headline text-3xl font-black">InComeIQ</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Predicts whether someone likely earns above or below
-                  a threshold — based on demographic data.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">
-                  Production-ready ML pipeline and web app for demographic income classification with REST APIs and
-                  feature explainability.
-                </p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Scikit-Learn</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">XGBoost</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Flask</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Docker</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 4. Housing Price Prediction -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-accent-orange"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">🏠</span>
-                  <a class="text-black hover:text-accent-orange"
-                    href="http://github.com/danishsyed-dev/Housing-Price-Prediction-System/" target="_blank"><i
-                      class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-accent-orange/30 mb-3 self-start font-mono">🤖 Machine Learning</span>
-                <h3 class="font-headline text-3xl font-black">Housing Price Predictor</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Estimates how much a house is worth using historical
-                  sales data and smart algorithms.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">
-                  End-to-End ML pipeline for price prediction, built using ZenML and MLflow.
-                </p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">ZenML</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">MLflow</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 5. Silver Price Prediction -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-accent-green"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">🥈</span>
-                  <div class="flex gap-2">
-                    <a class="text-black hover:text-accent-orange"
-                      href="http://github.com/danishsyed-dev/Silver-Price-Prediction/" target="_blank"><i
-                        class="fa-brands fa-github text-3xl"></i></a>
-                    <a class="text-black hover:text-accent-orange"
-                      href="https://danishali11903-silver-price-prediction.hf.space/" target="_blank"><span
-                        class="material-symbols-outlined text-3xl">open_in_new</span></a>
-                  </div>
-                </div>
-                <span class="category-badge bg-accent-green/30 mb-3 self-start font-mono">📊 Forecasting</span>
-                <h3 class="font-headline text-3xl font-black">Silver Price Predictor</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Forecasts future silver prices in the Indian market —
-                  so investors can plan ahead.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">
-                  End-to-end machine learning project to predict silver prices for the Indian market.
-                </p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">scikit-learn</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Flask</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 6. Fine-Tune SLM -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-[#c4a7e7]"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">🍕</span>
-                  <div class="flex gap-2">
-                    <a class="text-black hover:text-accent-orange"
-                      href="http://github.com/danishsyed-dev/NVIDIA-DGX-Spark-hugging_face_llm_full_fine_tune_tutorial-VIDEO/"
-                      target="_blank"><i class="fa-brands fa-github text-3xl"></i></a>
-                    <a class="text-black hover:text-accent-orange"
-                      href="https://huggingface.co/spaces/danishali11903/FoodExtract-v1" target="_blank"><span
-                        class="material-symbols-outlined text-3xl">open_in_new</span></a>
-                  </div>
-                </div>
-                <span class="category-badge bg-[#c4a7e7]/30 mb-3 self-start font-mono">🤖 AI / LLM</span>
-                <h3 class="font-headline text-2xl font-black">Fine-Tune SLM (Gemma 3)</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Taught an AI model to read menus and texts, then pick
-                  out every food & drink item mentioned.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">
-                  Supervised Fine-Tuning of a Small Language Model to extract food and drink items from text safely.
-                </p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Transformers</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">gradio</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">trl</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 7. RAG API -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-[#c4a7e7]"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">🧠</span>
-                  <a class="text-black hover:text-accent-orange" href="http://github.com/danishsyed-dev/RAG-API/"
-                    target="_blank"><i class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-[#c4a7e7]/30 mb-3 self-start font-mono">🤖 AI / LLM</span>
-                <h3 class="font-headline text-3xl font-black">RAG API</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Ask questions about your documents and get smart,
-                  AI-generated answers instantly.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">
-                  FastAPI-based RAG API using ollama's TinyLlama and Chromadb for generating responses to user queries.
-                </p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">FastAPI</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">ChromaDB</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">TinyLlama</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 8. ML Sales Prediction -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-accent-orange"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">🛒</span>
-                  <a class="text-black hover:text-accent-orange"
-                    href="http://github.com/danishsyed-dev/ml-sales-prediction/" target="_blank"><i
-                      class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-accent-orange/30 mb-3 self-start font-mono">📊 Forecasting</span>
-                <h3 class="font-headline text-3xl font-black">ML Sales Pricing</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Automatically sets the best price for products by
-                  learning from past sales patterns.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">
-                  Dynamic pricing system using Feedforward NN, Light GBM regressor & Elastic Net.
-                </p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Flask</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">NumPy</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 9. Meme Matcher -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-accent-yellow"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">😂</span>
-                  <a class="text-black hover:text-accent-orange" href="http://github.com/danishsyed-dev/Meme-Matcher/"
-                    target="_blank"><i class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-accent-yellow/30 mb-3 self-start font-mono">👁️ Computer Vision</span>
-                <h3 class="font-headline text-3xl font-black">Meme Matcher</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Make a face at your camera and it finds the perfect
-                  meme to match your expression!</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">
-                  Real-time CV app matching facial expressions and hand gestures to memes using MediaPipe's AI.
-                </p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">OpenCV</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">MediaPipe</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 10. Cancer Prediction -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-accent-green"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">🏥</span>
-                  <a class="text-black hover:text-accent-orange"
-                    href="https://ijitce.org/index.php/ijitce/article/view/1161" target="_blank"><span
-                      class="material-symbols-outlined text-3xl">article</span></a>
-                </div>
-                <span class="category-badge bg-accent-green/30 mb-3 self-start font-mono">🏥 Healthcare AI</span>
-                <h3 class="font-headline text-3xl font-black">Evaluating Cancer Prediction Machine Learning Models</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Uses patient health records to help predict lung
-                  cancer outcomes — published in a research journal.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">
-                  Built and evaluated ML models using patient records. Published in academic journal.
-                </p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">RFC</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">KNN</span>
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">SVM</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 11. Premier League 2025 ML -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-accent-orange"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">⚽🏟</span>
-                  <a class="text-black hover:text-accent-orange"
-                    href="https://github.com/danishsyed-dev/PL25_Prediction_ML" target="_blank"><i
-                      class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-accent-orange/30 mb-3 self-start font-mono">📊 Sports Analytics</span>
-                <h3 class="font-headline text-3xl font-black">PL 2025 Match Predictor</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Predicts who wins Premier League football matches
-                  using past game data.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">Predicts outcomes of Premier League matches using
-                  historical data.</p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Scikit-Learn</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 12. Streaming Trend Analysis -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-[#c4a7e7]"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">📈</span>
-                  <a class="text-black hover:text-accent-orange"
-                    href="https://github.com/danishsyed-dev/Identifying_Hot_Topic_Trends" target="_blank"><i
-                      class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-[#c4a7e7]/30 mb-3 self-start font-mono">💬 NLP</span>
-                <h3 class="font-headline text-3xl font-black">Identifying Hot Topic Trends</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Watches live text streams and spots what topics are
-                  suddenly going viral.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">NLP model to detect/visualize trending topics
-                  from real-time text streams.</p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">NLP</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 13. La Liga Forwards Analysis -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-accent-yellow"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">⚽🏆</span>
-                  <a class="text-black hover:text-accent-orange"
-                    href="https://github.com/danishsyed-dev/la-liga-forwards-analysis" target="_blank"><i
-                      class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-accent-yellow/30 mb-3 self-start font-mono">📊 Sports Analytics</span>
-                <h3 class="font-headline text-3xl font-black">La Liga Analysis</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Compares top Spanish football forwards with visual
-                  charts and radar diagrams.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">Statistical analysis with bar charts and radar
-                  diagrams.</p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Data Viz</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 14. Life RPG Tracker -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-accent-yellow"></div>
-              <div class="p-8 flex-grow flex flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">🎮</span>
-                  <a class="text-black hover:text-accent-orange" href="https://github.com/danishsyed-dev/Life-RPG"
-                    target="_blank"><i class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-accent-yellow/30 mb-3 self-start font-mono">🎮 Fun / Gamification</span>
-                <h3 class="font-headline text-3xl font-black">Life RPG Tracker</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Turns your daily habits into a video game — earn XP,
-                  complete quests, and build streaks!</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">Gamifies daily habits with quests, XP, streaks.</p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">JS</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 15. Weather Forecast App -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-accent-green"></div>
-              <div class="p-8 flex-grow flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">🌦️</span>
-                  <a class="text-black hover:text-accent-orange" href="https://github.com/danishsyed-dev/Weather-scraper"
-                    target="_blank"><i class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-accent-green/30 mb-3 self-start font-mono">🌐 Web App</span>
-                <h3 class="font-headline text-3xl font-black">Weather Forecast</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Check the weather forecast for any city — clean,
-                  fast, and works on every device.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">Responsive forecasting app using OpenWeather API
-                  with PHP.</p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">PHP</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- 16. Smart Highway Light -->
-            <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col">
-              <div class="accent-strip bg-accent-orange"></div>
-              <div class="p-8 flex-grow flex-col">
-                <div class="flex justify-between items-start mb-2">
-                  <span class="card-icon">💡</span>
-                  <a class="text-black hover:text-accent-orange"
-                    href="https://github.com/danishsyed-dev/SMART-HIGHWAY-LIGHTS-WITH-AUTO-CONTROL-SYSTEM"
-                    target="_blank"><i class="fa-brands fa-github text-3xl"></i></a>
-                </div>
-                <span class="category-badge bg-accent-orange/30 mb-3 self-start font-mono">⚡ IoT / Hardware</span>
-                <h3 class="font-headline text-3xl font-black">Smart Highway Light</h3>
-                <p class="plain-english text-base font-semibold text-black/60 mt-1 mb-4"
-                  style="text-transform:none;letter-spacing:normal;">Street lights that auto-adjust brightness when cars
-                  pass — saving energy on highways.</p>
-                <p class="text-sm font-bold mb-6 leading-relaxed italic">IoT Arduino system controlling street lights via
-                  IR and LDR sensors.</p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Arduino / IoT</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
+        <!-- Category Filter Tabs -->
+        <div class="flex gap-3 overflow-x-auto pb-4 mb-10 no-scrollbar">
+          <button class="filter-tab active" data-filter="all">⚡ ALL (16)</button>
+          <button class="filter-tab" data-filter="aiml">🤖 AI & LLM (5)</button>
+          <button class="filter-tab" data-filter="sports">📊 SPORTS ANALYTICS (3)</button>
+          <button class="filter-tab" data-filter="devtools">🔧 DEV TOOLS (2)</button>
+          <button class="filter-tab" data-filter="webiot">🌐 WEB & IOT (5)</button>
+          <button class="filter-tab" data-filter="healthcare">🏥 HEALTHCARE (1)</button>
         </div>
 
-        <!-- Carousel Controls -->
-        <div class="carousel-controls">
-          <button class="carousel-arrow btn-press" id="prevProject" aria-label="Previous projects">
-            <span class="material-symbols-outlined">arrow_back</span>
-          </button>
-          <div class="flex items-center gap-4">
-            <span class="carousel-counter"><span id="carouselPageCurrent">1</span> / <span id="carouselPageTotal">8</span></span>
-            <div class="carousel-dots" id="carouselDots"></div>
+        <!-- Showcase Container -->
+        <div id="projectsShowcaseContainer">
+          <div class="carousel-viewport" id="carouselViewport">
+            <div class="carousel-track" id="carouselTrack">
+
+              <!-- 1. FIFA World Cup Predictor -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="sports" data-featured="true">
+                <div class="accent-strip" style="background: linear-gradient(to right, #a3d9a5 40%, #e74c3c 40%);"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">⚽🏆</span>
+                      <span class="status-badge bg-black text-white">🔥 FLAGSHIP</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-yellow/40 font-mono">📊 Sports Analytics</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">FIFA World Cup Predictor</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Production-grade ML pipeline & 2026 World Cup simulator using historical match data, custom Elo ratings, and rolling tactical form metrics.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">ML Pipeline</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Elo Rating</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">FastAPI</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="https://github.com/danishsyed-dev/FIFA-World-Cup-Match-Outcome-Predictor" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. RelayContext -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="devtools" data-featured="true">
+                <div class="accent-strip bg-accent-yellow"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">🔗</span>
+                      <span class="status-badge bg-accent-yellow text-black">📦 NPM MODULE</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-yellow/40 font-mono">🔧 Developer Tool</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">RelayContext</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Node.js CLI tool that captures structured AI coding context alongside Git branches so AI assistants maintain full state between sessions.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Node.js</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">CLI</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Git</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="https://github.com/danishsyed-dev/RelayContext" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. InComeIQ -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="aiml" data-featured="true">
+                <div class="accent-strip bg-accent-green"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">💰</span>
+                      <span class="status-badge bg-accent-green text-black">🤖 ML API</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-green/40 font-mono">🤖 AI / ML</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">InComeIQ</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Production-ready ML pipeline & web application for demographic income classification featuring REST APIs, Docker, and SHAP explainability.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Scikit-Learn</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">XGBoost</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Flask</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Docker</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="https://github.com/danishsyed-dev/InComeIQ" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Housing Price Prediction -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="aiml">
+                <div class="accent-strip bg-accent-orange"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">🏠</span>
+                      <span class="status-badge bg-accent-orange text-white">⚙️ MLOPS</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-orange/40 font-mono">🤖 Machine Learning</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">Housing Price Predictor</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      End-to-End MLOps pipeline estimating real estate valuations using historical sales data, ZenML orchestrator, and MLflow tracking.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">ZenML</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">MLflow</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="http://github.com/danishsyed-dev/Housing-Price-Prediction-System/" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. Silver Price Prediction -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="aiml">
+                <div class="accent-strip bg-accent-green"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">🥈</span>
+                      <span class="status-badge bg-accent-green text-black">🚀 LIVE DEMO</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-green/40 font-mono">📊 Forecasting</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">Silver Price Predictor</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      End-to-end commodity price forecasting model for the Indian market, deployed live on Hugging Face Spaces with an interactive interface.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">scikit-learn</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Flask</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="http://github.com/danishsyed-dev/Silver-Price-Prediction/" target="_blank" class="card-btn flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> Code
+                      </a>
+                      <a href="https://danishali11903-silver-price-prediction.hf.space/" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <span class="material-symbols-outlined text-sm">open_in_new</span> Launch
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 6. Fine-Tune SLM (Gemma 3) -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="aiml" data-featured="true">
+                <div class="accent-strip bg-[#c4a7e7]"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">🍕</span>
+                      <span class="status-badge bg-[#c4a7e7] text-black">🤗 HUGGING FACE</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-[#c4a7e7]/40 font-mono">🤖 AI / LLM</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">Fine-Tune SLM (Gemma 3)</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Supervised Fine-Tuning (SFT) of Gemma 3 Small Language Model using Hugging Face TRL to safely extract food & drink items from unstructured text.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Transformers</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Gradio</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">TRL</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="http://github.com/danishsyed-dev/NVIDIA-DGX-Spark-hugging_face_llm_full_fine_tune_tutorial-VIDEO/" target="_blank" class="card-btn flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> Code
+                      </a>
+                      <a href="https://huggingface.co/spaces/danishali11903/FoodExtract-v1" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <span class="material-symbols-outlined text-sm">open_in_new</span> Space
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 7. RAG API -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="aiml">
+                <div class="accent-strip bg-[#c4a7e7]"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">🧠</span>
+                      <span class="status-badge bg-black text-white">⚡ FASTAPI</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-[#c4a7e7]/40 font-mono">🤖 AI / LLM</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">RAG Document API</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Retrieval-Augmented Generation (RAG) backend API leveraging Ollama TinyLlama and ChromaDB vector search to answer queries over custom documents.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">FastAPI</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">ChromaDB</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">TinyLlama</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="http://github.com/danishsyed-dev/RAG-API/" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 8. ML Sales Prediction -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="aiml">
+                <div class="accent-strip bg-accent-orange"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">🛒</span>
+                      <span class="status-badge bg-accent-orange text-white">📊 FORECASTING</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-orange/40 font-mono">📊 Forecasting</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">ML Dynamic Sales Pricing</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Algorithmic pricing system combining Feedforward Neural Networks, LightGBM Regressor & ElasticNet to optimize retail prices.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">LightGBM</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Flask</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="http://github.com/danishsyed-dev/ml-sales-prediction/" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 9. Meme Matcher -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="webiot">
+                <div class="accent-strip bg-accent-yellow"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">😂</span>
+                      <span class="status-badge bg-accent-yellow text-black">👁️ VISION AI</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-yellow/40 font-mono">👁️ Computer Vision</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">Meme Matcher</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Real-time computer vision app that tracks facial expressions and hand gestures using MediaPipe & OpenCV to match your expression with viral memes.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">OpenCV</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">MediaPipe</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="http://github.com/danishsyed-dev/Meme-Matcher/" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 10. Cancer Prediction -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="healthcare" data-featured="true">
+                <div class="accent-strip bg-accent-green"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">🏥</span>
+                      <span class="status-badge bg-accent-green text-black">📄 PUBLISHED PAPER</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-green/40 font-mono">🏥 Healthcare AI</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">Cancer Prediction Research</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Peer-reviewed evaluation of Random Forest, KNN & SVM models for lung cancer prediction using clinical patient records. Published in IJITCE academic journal.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Random Forest</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">SVM</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">KNN</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="https://ijitce.org/index.php/ijitce/article/view/1161" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <span class="material-symbols-outlined text-sm">article</span> Read Paper
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 11. Premier League 2025 ML -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="sports">
+                <div class="accent-strip bg-accent-orange"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">⚽🏟</span>
+                      <span class="status-badge bg-accent-orange text-white">⚽ SPORTS ML</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-orange/40 font-mono">📊 Sports Analytics</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">PL 2025 Match Predictor</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Machine learning model analyzing Premier League match statistics and historical team data to predict game outcomes and form trends.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Scikit-Learn</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Pandas</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="https://github.com/danishsyed-dev/PL25_Prediction_ML" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 12. Streaming Trend Analysis -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="aiml">
+                <div class="accent-strip bg-[#c4a7e7]"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">📈</span>
+                      <span class="status-badge bg-[#c4a7e7] text-black">💬 NLP STREAMING</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-[#c4a7e7]/40 font-mono">💬 NLP</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">Hot Topic Trend Detector</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Real-time natural language processing pipeline to detect, cluster, and visualize trending topics from live streaming text feeds.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">NLP</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Streaming Data</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="https://github.com/danishsyed-dev/Identifying_Hot_Topic_Trends" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 13. La Liga Forwards Analysis -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="sports">
+                <div class="accent-strip bg-accent-yellow"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">⚽🏆</span>
+                      <span class="status-badge bg-accent-yellow text-black">📊 DATA VIZ</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-yellow/40 font-mono">📊 Sports Analytics</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">La Liga Forwards Analysis</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Statistical data analysis evaluating top Spanish football forwards using customized radar charts, shot maps, and performance metrics.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Data Viz</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Python</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Matplotlib</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="https://github.com/danishsyed-dev/la-liga-forwards-analysis" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 14. Life RPG Tracker -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="webiot">
+                <div class="accent-strip bg-accent-yellow"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">🎮</span>
+                      <span class="status-badge bg-accent-yellow text-black">🎮 HABIT APP</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-yellow/40 font-mono">🎮 Fun / Gamification</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">Life RPG Tracker</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Gamified productivity app that turns daily routines into quests, XP rewards, leveling up, and streak badges to build habits.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">JavaScript</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">HTML5/CSS3</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="https://github.com/danishsyed-dev/Life-RPG" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 15. Weather Forecast App -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="webiot">
+                <div class="accent-strip bg-accent-green"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">🌦️</span>
+                      <span class="status-badge bg-accent-green text-black">🌐 WEB APP</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-green/40 font-mono">🌐 Web App</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">Weather Forecast</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Responsive weather forecasting web app utilizing PHP and the OpenWeather API to provide real-time weather stats for any global city.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">PHP</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">OpenWeather API</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="https://github.com/danishsyed-dev/Weather-scraper" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 16. Smart Highway Light -->
+              <div class="project-card group border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col h-full" data-category="webiot">
+                <div class="accent-strip bg-accent-orange"></div>
+                <div class="p-7 flex-grow flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-start mb-3">
+                      <span class="card-icon">💡</span>
+                      <span class="status-badge bg-accent-orange text-white">⚡ IOT / ARDUINO</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                      <span class="category-badge bg-accent-orange/40 font-mono">⚡ IoT / Hardware</span>
+                    </div>
+                    <h3 class="font-headline text-2xl font-black mb-3">Smart Highway Light</h3>
+                    <p class="plain-english text-sm font-medium text-black/80 leading-relaxed mb-6">
+                      Energy-efficient IoT street lighting system built with Arduino, IR sensors, and LDRs to dynamically control brightness based on traffic.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="pt-4 border-t-2 border-black/10 mb-5 flex gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Arduino</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">IoT</span>
+                      <span class="px-2 py-0.5 border-2 border-black bg-parchment-dark text-[10px] font-mono font-bold uppercase">Sensors</span>
+                    </div>
+                    <div class="flex gap-2">
+                      <a href="https://github.com/danishsyed-dev/SMART-HIGHWAY-LIGHTS-WITH-AUTO-CONTROL-SYSTEM" target="_blank" class="card-btn card-btn-primary flex-1 justify-center">
+                        <i class="fa-brands fa-github text-base"></i> View Code
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </div>
-          <button class="carousel-arrow btn-press" id="nextProject" aria-label="Next projects">
-            <span class="material-symbols-outlined">arrow_forward</span>
-          </button>
+
+          <!-- Carousel Controls -->
+          <div class="carousel-controls">
+            <button class="carousel-arrow btn-press" id="prevProject" aria-label="Previous projects">
+              <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <div class="flex items-center gap-4">
+              <span class="carousel-counter"><span id="carouselPageCurrent">1</span> / <span id="carouselPageTotal">6</span></span>
+              <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+            <button class="carousel-arrow btn-press" id="nextProject" aria-label="Next projects">
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </div>
         </div>
 
       </section>

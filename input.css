@@ -99,29 +99,94 @@
       opacity var(--duration-fast) ease-in;
   }
 
+  /* ── Project Filter Tabs & Controls ── */
+  .filter-tab {
+    border: 3px solid black;
+    background: #ffffff;
+    color: #000000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+    transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .filter-tab:hover:not(.active) {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+    background: #f1c40f;
+  }
+
+  .filter-tab.active {
+    background: #000000;
+    color: #ffffff;
+    box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1);
+    transform: translate(2px, 2px);
+  }
+
+  .view-toggle-btn {
+    border: 3px solid black;
+    background: #ffffff;
+    color: #000000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+    transition: all var(--duration-fast) var(--ease-out);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .view-toggle-btn:hover {
+    background: #a3d9a5;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+  }
+
+  .view-toggle-btn.active-view {
+    background: #000000;
+    color: #ffffff;
+    box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+  }
+
   /* ── Project Card base ── */
   .project-card {
     position: relative;
     flex-shrink: 0;
+    transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out), opacity var(--duration-normal) var(--ease-out);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
   }
 
-  /* Hover: clean lift only on pointer devices */
+  /* Hover: tactile lift and shadow offset */
   @media (hover: hover) and (pointer: fine) {
     .project-card:hover {
-      transform: translateY(-4px);
-      transition: transform var(--duration-normal) var(--ease-out);
+      transform: translate(-4px, -4px);
+      box-shadow: 12px 12px 0px 0px rgba(0, 0, 0, 1) !important;
     }
   }
 
   .project-card .card-icon {
-    font-size: 3rem;
+    font-size: 2.75rem;
     line-height: 1;
     transition: transform var(--duration-fast) var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .project-card:hover .card-icon {
-      transform: scale(1.08);
+      transform: scale(1.1) rotate(-4deg);
     }
   }
 
@@ -139,6 +204,21 @@
     letter-spacing: normal;
   }
 
+  /* Status Badges */
+  .status-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 2px solid black;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+  }
+
   /* Category badge */
   .category-badge {
     font-size: 10px;
@@ -152,17 +232,92 @@
     gap: 4px;
   }
 
-  /* ── Project Carousel ── */
+  /* Card Action Buttons */
+  .card-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    border: 2px solid black;
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 3px 3px 0px 0px rgba(0,0,0,1);
+    transition: all var(--duration-fast) var(--ease-out);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .card-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px 0px rgba(0,0,0,1);
+    background: #000000;
+    color: #ffffff;
+  }
+
+  .card-btn-primary {
+    background: #000000;
+    color: #ffffff;
+  }
+
+  .card-btn-primary:hover {
+    background: #f1c40f;
+    color: #000000;
+  }
+
+  /* ── Project Layout Modes: Carousel vs Grid ── */
   .carousel-viewport {
     overflow: hidden;
     position: relative;
+    width: 100%;
+    transition: opacity var(--duration-fast) var(--ease-out);
   }
 
   .carousel-track {
     display: flex;
-    gap: 3rem;
+    gap: 2.5rem;
     transition: transform var(--duration-slow) var(--ease-out);
     will-change: transform;
+  }
+
+  /* Grid mode overrides */
+  .grid-view-mode .carousel-viewport {
+    overflow: visible;
+  }
+
+  .grid-view-mode .carousel-track {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 2rem;
+    transform: none !important;
+    width: 100% !important;
+  }
+
+  @media (min-width: 640px) {
+    .grid-view-mode .carousel-track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid-view-mode .carousel-track {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .grid-view-mode .project-card {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .grid-view-mode .carousel-controls {
+    display: none !important;
+  }
+
+  /* Card Filtering Utilities */
+  .project-card.is-hidden {
+    display: none !important;
   }
 
   .carousel-controls {

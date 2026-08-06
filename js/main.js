@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     initResumeModal();
     initMobileMenu();
+    initProjectFilters();
+    initViewToggle();
     initProjectCarousel();
 });
 
@@ -80,9 +82,72 @@ window.onload = () => {
 };
 
 /* ============================================
+   PROJECT CATEGORY FILTERS
+   ============================================ */
+
+function initProjectFilters() {
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    if (!filterTabs.length || !projectCards.length) return;
+
+    filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // Active tab state
+            filterTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            const filterValue = tab.getAttribute('data-filter');
+
+            projectCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                if (filterValue === 'all' || category === filterValue) {
+                    card.classList.remove('is-hidden');
+                } else {
+                    card.classList.add('is-hidden');
+                }
+            });
+
+            // Trigger carousel recalculation
+            if (typeof window.updateProjectCarousel === 'function') {
+                window.updateProjectCarousel();
+            }
+        });
+    });
+}
+
+/* ============================================
+   VIEW MODE TOGGLE (Grid vs Carousel)
+   ============================================ */
+
+function initViewToggle() {
+    const viewGridBtn = document.getElementById('viewGridBtn');
+    const viewCarouselBtn = document.getElementById('viewCarouselBtn');
+    const showcaseContainer = document.getElementById('projectsShowcaseContainer');
+
+    if (!viewGridBtn || !viewCarouselBtn || !showcaseContainer) return;
+
+    viewGridBtn.addEventListener('click', () => {
+        viewGridBtn.classList.add('active-view');
+        viewCarouselBtn.classList.remove('active-view');
+        showcaseContainer.classList.add('grid-view-mode');
+    });
+
+    viewCarouselBtn.addEventListener('click', () => {
+        viewCarouselBtn.classList.add('active-view');
+        viewGridBtn.classList.remove('active-view');
+        showcaseContainer.classList.remove('grid-view-mode');
+
+        if (typeof window.updateProjectCarousel === 'function') {
+            window.updateProjectCarousel();
+        }
+    });
+}
+
+/* ============================================
    PROJECT CAROUSEL
-   Shows 2 cards/page (desktop), 1 card (mobile)
-   Supports arrows, dots, keyboard, touch swipe
+   Shows 3 cards/page (desktop), 2 (tablet), 1 (mobile)
+   Supports filtering, arrows, dots, keyboard, touch
    ============================================ */
 
 function initProjectCarousel() {
@@ -96,8 +161,11 @@ function initProjectCarousel() {
 
     if (!viewport || !track) return;
 
-    const cards = Array.from(track.querySelectorAll('.project-card'));
     let currentPage = 0;
+
+    function getVisibleCards() {
+        return Array.from(track.querySelectorAll('.project-card:not(.is-hidden)'));
+    }
 
     function getPerPage() {
         if (window.innerWidth >= 1280) return 3;
@@ -107,12 +175,14 @@ function initProjectCarousel() {
 
     function getGap() {
         const computed = window.getComputedStyle(track);
-        const gap = parseFloat(computed.columnGap || computed.gap || '48');
-        return Number.isFinite(gap) ? gap : 48;
+        const gap = parseFloat(computed.columnGap || computed.gap || '40');
+        return Number.isFinite(gap) ? gap : 40;
     }
 
     function getTotalPages() {
-        return Math.ceil(cards.length / getPerPage());
+        const visible = getVisibleCards();
+        if (visible.length === 0) return 1;
+        return Math.ceil(visible.length / getPerPage());
     }
 
     function getCardWidth() {
@@ -125,6 +195,14 @@ function initProjectCarousel() {
         if (!dotsContainer) return;
         dotsContainer.innerHTML = '';
         const total = getTotalPages();
+
+        if (total <= 1) {
+            dotsContainer.style.display = 'none';
+            return;
+        } else {
+            dotsContainer.style.display = 'flex';
+        }
+
         for (let i = 0; i < total; i++) {
             const dot = document.createElement('button');
             dot.className = 'carousel-dot' + (i === currentPage ? ' active' : '');
@@ -138,6 +216,7 @@ function initProjectCarousel() {
     }
 
     function render() {
+        const visibleCards = getVisibleCards();
         const cardWidth = getCardWidth();
         const perPage = getPerPage();
         const gap = getGap();
@@ -147,7 +226,8 @@ function initProjectCarousel() {
         currentPage = Math.max(0, Math.min(currentPage, totalPages - 1));
 
         // Size all cards to fit viewport
-        cards.forEach(card => {
+        const allCards = Array.from(track.querySelectorAll('.project-card'));
+        allCards.forEach(card => {
             card.style.width = cardWidth + 'px';
             card.style.minWidth = cardWidth + 'px';
         });
@@ -158,12 +238,12 @@ function initProjectCarousel() {
         track.style.transform = 'translateX(-' + offset + 'px)';
 
         // Update counter
-        if (pageCurrentEl) pageCurrentEl.textContent = currentPage + 1;
+        if (pageCurrentEl) pageCurrentEl.textContent = visibleCards.length > 0 ? currentPage + 1 : 0;
         if (pageTotalEl) pageTotalEl.textContent = totalPages;
 
         // Update arrow states
         if (prevBtn) prevBtn.disabled = currentPage === 0;
-        if (nextBtn) nextBtn.disabled = currentPage === totalPages - 1;
+        if (nextBtn) nextBtn.disabled = currentPage === totalPages - 1 || visibleCards.length === 0;
 
         // Update dots
         if (dotsContainer) {
@@ -174,11 +254,18 @@ function initProjectCarousel() {
         }
     }
 
+    // Export update function for filter tab events
+    window.updateProjectCarousel = () => {
+        currentPage = 0;
+        buildDots();
+        render();
+    };
+
     // Arrow handlers
     if (prevBtn) prevBtn.addEventListener('click', () => { currentPage--; render(); });
     if (nextBtn) nextBtn.addEventListener('click', () => { currentPage++; render(); });
 
-    // Keyboard navigation (only when projects section is in viewport)
+    // Keyboard navigation
     document.addEventListener('keydown', (e) => {
         const section = document.getElementById('projects');
         if (!section) return;
@@ -263,3 +350,4 @@ function initMobileMenu() {
         });
     }
 }
+
