@@ -39,14 +39,14 @@
   <link rel="stylesheet" href="css/styles.css?v=1.1" />
   <!-- Social button brand-color hovers -->
   <style>
-    .btn-social { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease; }
-    .btn-social:hover { transform: translate(2px, 2px); box-shadow: none; }
-    .btn-social-email:hover  { background-color: #EA4335; border-color: #EA4335; color: #fff; }
-    .btn-social-github:hover { background-color: #24292e; border-color: #24292e; color: #fff; }
-    .btn-social-linkedin:hover { background-color:#0A66C2; border-color: #0A66C2; color: #fff; }
-    .btn-social-rg:hover     { background-color: #00b2a0; border-color: #00b2a0; color: #fff; }
-    .btn-social-rg:hover .fa-researchgate { color: #000; }
-    .btn-social-orcid:hover  { background-color: #a6ce39; border-color: #a6ce39; color: #000; }
+    .btn-social { transition: all 0.15s cubic-bezier(0.23, 1, 0.32, 1); cursor: pointer; }
+    .btn-social:hover { transform: translate(-2px, -2px) !important; box-shadow: 6px 6px 0px 0px rgba(0,0,0,1) !important; }
+    .btn-social-email:hover  { background-color: #EA4335 !important; border-color: #000000 !important; color: #ffffff !important; }
+    .btn-social-github:hover { background-color: #24292e !important; border-color: #000000 !important; color: #ffffff !important; }
+    .btn-social-linkedin:hover { background-color: #0A66C2 !important; border-color: #000000 !important; color: #ffffff !important; }
+    .btn-social-rg:hover     { background-color: #00b2a0 !important; border-color: #000000 !important; color: #ffffff !important; }
+    .btn-social-rg:hover .fa-researchgate { color: #ffffff !important; }
+    .btn-social-orcid:hover  { background-color: #a6ce39 !important; border-color: #000000 !important; color: #000000 !important; }
   </style>
 </head>
 
@@ -69,6 +69,8 @@
             href="#skills">SKILLS</a>
           <a class="text-black hover:text-accent-orange transition-colors"
             href="#projects">PROJECTS</a>
+          <a class="text-black hover:text-accent-orange transition-colors"
+            href="#certifications">CERTIFICATIONS</a>
           <a class="text-black hover:text-accent-orange transition-colors" href="#blog">BLOG</a>
           <button id="openResumeModal"
             class="bg-accent-yellow px-4 py-2 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-transform btn-press">
@@ -88,6 +90,8 @@
           href="#skills">SKILLS</a>
         <a class="mobile-nav-link text-black hover:bg-accent-orange p-6 text-center transition-colors"
           href="#projects">PROJECTS</a>
+        <a class="mobile-nav-link text-black hover:bg-accent-green p-6 text-center transition-colors"
+          href="#certifications">CERTIFICATIONS</a>
         <a class="mobile-nav-link text-black hover:bg-accent-yellow p-6 text-center transition-colors"
           href="#blog">BLOG</a>
         <div class="p-6 flex justify-center">
@@ -883,6 +887,61 @@
           </div>
         </div>
 
+      </section>
+
+      <!-- Certifications Section -->
+      <section class="max-w-7xl mx-auto px-6 py-24" id="certifications">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 gap-6">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="px-3 py-1 bg-black text-white text-xs font-mono font-bold uppercase tracking-widest border border-black shadow-hard">Verified Credentials</span>
+              <span class="text-sm font-mono font-bold text-black/60">// CERTIFICATES_GALLERY</span>
+            </div>
+            <h2 class="font-headline text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter break-words">
+              Certifications &amp; Credentials</h2>
+            <div class="h-2 w-56 bg-accent-yellow mt-2"></div>
+            <p class="plain-english mt-4 text-lg font-medium text-black/70 max-w-xl">
+              Verified certifications, technical specializations, and professional learning milestones.
+            </p>
+          </div>
+        </div>
+
+        <!-- Certificate Card Frame -->
+        <div class="achieve-card certificate-card max-w-4xl mx-auto border-4 border-black bg-white shadow-hard-lg overflow-hidden flex flex-col p-6 md:p-8 relative">
+          <!-- Top Accent Strip -->
+          <div class="accent-strip bg-accent-yellow"></div>
+          
+          <!-- Certificate Display Container -->
+          <div class="certificate-slider relative w-full bg-parchment-dark border-3 border-black overflow-hidden flex items-center justify-center" style="min-height: 550px;">
+            <div id="certDisplay" class="w-full h-full flex items-center justify-center" style="min-height: 550px;">
+              <!-- Active certificate rendered dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Certificate Controls & Counter -->
+          <div class="certificate-controls flex flex-wrap items-center justify-between gap-4 mt-6 pt-4 border-t-2 border-black/10">
+            <div class="flex items-center gap-3">
+              <button class="cert-btn prev-btn btn-press" id="prevCert" aria-label="Previous Certificate">
+                <span class="material-symbols-outlined">arrow_back</span>
+              </button>
+
+              <span class="certificate-counter font-mono font-extrabold text-base md:text-lg tracking-widest px-6 py-2 border-2 border-black bg-parchment shadow-hard">
+                <span id="currentCert">1</span> / <span id="totalCert">10</span>
+              </span>
+
+              <button class="cert-btn next-btn btn-press" id="nextCert" aria-label="Next Certificate">
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </button>
+            </div>
+
+            <a id="openCertBtn" href="https://coursera.org" target="_blank" class="card-btn card-btn-primary text-xs flex items-center gap-2 px-5 py-3">
+              <span class="material-symbols-outlined text-sm">verified</span> Verify Link ↗
+            </a>
+          </div>
+
+          <!-- Quick Navigation Dots -->
+          <div class="certificate-dots flex justify-center gap-2 mt-4" id="certDots"></div>
+        </div>
       </section>
 
       <!-- Blog Section -->

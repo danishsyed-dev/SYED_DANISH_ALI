@@ -119,16 +119,17 @@
   }
 
   .filter-tab:hover:not(.active) {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
-    background: #f1c40f;
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1) !important;
+    background: #f1c40f !important;
+    color: #000000 !important;
   }
 
   .filter-tab.active {
-    background: #000000;
-    color: #ffffff;
-    box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1);
-    transform: translate(2px, 2px);
+    background: #000000 !important;
+    color: #ffffff !important;
+    box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1) !important;
+    transform: translate(2px, 2px) !important;
   }
 
   .view-toggle-btn {
@@ -148,16 +149,17 @@
     gap: 0.4rem;
   }
 
-  .view-toggle-btn:hover {
-    background: #a3d9a5;
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+  .view-toggle-btn:hover:not(.active-view) {
+    background: #a3d9a5 !important;
+    color: #000000 !important;
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1) !important;
   }
 
   .view-toggle-btn.active-view {
-    background: #000000;
-    color: #ffffff;
-    box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+    background: #000000 !important;
+    color: #ffffff !important;
+    box-shadow: 0px 0px 0px 0px rgba(0,0,0,1) !important;
   }
 
   /* ── Project Card base ── */
@@ -173,7 +175,7 @@
   /* Hover: tactile lift and shadow offset */
   @media (hover: hover) and (pointer: fine) {
     .project-card:hover {
-      transform: translate(-4px, -4px);
+      transform: translate(-4px, -4px) !important;
       box-shadow: 12px 12px 0px 0px rgba(0, 0, 0, 1) !important;
     }
   }
@@ -247,13 +249,14 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    cursor: pointer;
   }
 
   .card-btn:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0px 0px rgba(0,0,0,1);
-    background: #000000;
-    color: #ffffff;
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 5px 5px 0px 0px rgba(0,0,0,1) !important;
+    background: #000000 !important;
+    color: #ffffff !important;
   }
 
   .card-btn-primary {
@@ -262,8 +265,10 @@
   }
 
   .card-btn-primary:hover {
-    background: #f1c40f;
-    color: #000000;
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 5px 5px 0px 0px rgba(0,0,0,1) !important;
+    background: #f1c40f !important;
+    color: #000000 !important;
   }
 
   /* ── Project Layout Modes: Carousel vs Grid ── */
@@ -338,16 +343,21 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform var(--duration-fast) var(--ease-out);
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+    transition: all var(--duration-fast) var(--ease-out);
     font-size: 1.5rem;
   }
 
-  .carousel-arrow:hover {
-    transform: scale(1.05);
+  .carousel-arrow:hover:not(:disabled) {
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1) !important;
+    background: #f1c40f !important;
+    color: #000000 !important;
   }
 
-  .carousel-arrow:active {
-    transform: scale(0.95);
+  .carousel-arrow:active:not(:disabled) {
+    transform: translate(2px, 2px) !important;
+    box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1) !important;
   }
 
   .carousel-arrow:disabled {
@@ -486,14 +496,100 @@
     }
   }
 
-  /* Touch device hover guard */
-  @media (hover: none) {
-    .edu-card:hover {
-      transform: none;
-    }
+  /* ── Certificate Slider Styles ── */
+  .certificate-card {
+    position: relative;
+    transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+  }
 
-    .edu-card:hover::after {
-      opacity: 0;
-    }
+  .certificate-slider {
+    position: relative;
+    width: 100%;
+    background-color: #f2f1e7;
+    border: 3px solid #000000;
+  }
+
+  .certificate-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+    pointer-events: none;
+  }
+
+  .certificate-slide.active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  .cert-btn {
+    width: 52px;
+    height: 52px;
+    border: 3px solid #000000;
+    background: #000000;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer !important;
+    box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+    transition: all var(--duration-fast) var(--ease-out);
+    font-size: 1.25rem;
+  }
+
+  .cert-btn:hover {
+    background: #f1c40f !important;
+    color: #000000 !important;
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1) !important;
+  }
+
+  .cert-btn:active {
+    transform: translate(2px, 2px) !important;
+    box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 1) !important;
+  }
+
+  .certificate-dot {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #000000;
+    background: transparent;
+    cursor: pointer !important;
+    transition: background var(--duration-fast) var(--ease-out);
+    padding: 0;
+  }
+
+  .certificate-dot.active {
+    background: #000000;
+  }
+
+  .certificate-dot:hover:not(.active) {
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  /* ── Universal Hand Pointer Cursor & Interaction Fix ── */
+  button,
+  a.btn-social,
+  a.card-btn,
+  .filter-tab,
+  .view-toggle-btn,
+  .carousel-arrow,
+  .cert-btn,
+  .carousel-dot,
+  .certificate-dot,
+  #openResumeModal,
+  #mobileMenuBtn {
+    cursor: pointer !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
   }
 }
+
+
