@@ -403,7 +403,71 @@
     background: rgba(0, 0, 0, 0.3);
   }
 
+  /* ── Responsive polish for phone, tablet, laptop, and monitor layouts ── */
   @media (max-width: 767px) {
+    body {
+      background-size: 18px 18px !important;
+    }
+
+    nav {
+      padding-top: 0.15rem !important;
+      padding-bottom: 0.15rem !important;
+    }
+
+    nav .max-w-7xl {
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+    }
+
+    nav .flex.items-center.gap-4 {
+      gap: 0.75rem !important;
+    }
+
+    nav .text-base.sm\:text-lg.lg\:text-xl {
+      font-size: 1rem !important;
+      line-height: 1.1 !important;
+    }
+
+    main {
+      padding-top: 5.5rem !important;
+    }
+
+    main section.max-w-7xl {
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+      padding-top: 2.75rem !important;
+      padding-bottom: 2.75rem !important;
+    }
+
+    main h1 {
+      font-size: clamp(2.5rem, 9vw, 4.2rem) !important;
+      line-height: 0.94 !important;
+      margin-bottom: 1rem !important;
+    }
+
+    main h2 {
+      font-size: clamp(2rem, 7vw, 3rem) !important;
+      line-height: 1 !important;
+    }
+
+    main p,
+    main li,
+    main span,
+    main a {
+      word-break: break-word;
+    }
+
+    .btn-social {
+      font-size: 0.62rem !important;
+      padding: 0.8rem 0.5rem !important;
+      letter-spacing: 0.04em !important;
+    }
+
+    .btn-social .material-symbols-outlined,
+    .btn-social i {
+      font-size: 1rem !important;
+    }
+
     .carousel-track {
       gap: 1.25rem;
     }
@@ -441,6 +505,33 @@
   @media (min-width: 768px) and (max-width: 1023px) {
     .carousel-track {
       gap: 2rem;
+    }
+
+    main section.max-w-7xl {
+      padding-left: 1.5rem !important;
+      padding-right: 1.5rem !important;
+    }
+
+    main h1 {
+      font-size: clamp(3.25rem, 6vw, 5.25rem) !important;
+      line-height: 0.98 !important;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1439px) {
+    main h1 {
+      font-size: clamp(4rem, 5vw, 6rem) !important;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .wrapper {
+      max-width: 1500px !important;
+      margin: 0 auto !important;
+    }
+
+    main section.max-w-7xl {
+      max-width: 1360px !important;
     }
   }
 
