@@ -468,6 +468,7 @@ function initCertificateSlider() {
 
     const totalCertificates = CERTIFICATES_DATA.length;
     let currentIndex = 0;
+    let activeLoadController = null;
 
     function buildDots() {
         if (!dotsContainer) return;
@@ -494,11 +495,12 @@ function initCertificateSlider() {
             description: "Verified professional credential and specialized coursework completion.",
         };
 
-        const num = index + 1;
-        const certBase = `certificates/${num}`;
+        if (activeLoadController) activeLoadController.abort();
+        activeLoadController = new AbortController();
+        const { signal } = activeLoadController;
 
         // Clear previous content
-        displayContainer.innerHTML = '';
+        displayContainer.replaceChildren();
 
         // Update external controls immediately
         if (openCertBtn) {
@@ -508,64 +510,46 @@ function initCertificateSlider() {
         if (activeTitleEl) activeTitleEl.textContent = item.title;
         if (activeBadgeEl) activeBadgeEl.textContent = item.badge;
 
-        // Helper: render the verification URL in an iframe (same look as local PDF)
-        function renderUrlEmbed() {
-            displayContainer.innerHTML = `
-                <div class="w-full h-full flex flex-col" style="min-height:550px;">
-                    <iframe src="${item.url}" class="w-full border-none flex-grow" style="min-height:520px;" title="${item.title}" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-                    <div class="flex justify-between items-center px-4 py-2 bg-parchment border-t-2 border-black/10">
-                        <span class="font-mono text-[10px] text-black/50 font-bold uppercase">${item.badge} &bull; ${item.issuer}</span>
-                        <a href="${item.url}" target="_blank" class="font-mono text-[11px] font-bold text-accent-orange hover:underline flex items-center gap-1 cursor-pointer">
-                            Can't see it? Open directly ↗
-                        </a>
-                    </div>
-                </div>
-            `;
+        const assetUrl = item.image;
+        if (assetUrl && assetUrl.toLowerCase().endsWith('.pdf')) {
+            const iframe = document.createElement('iframe');
+            iframe.src = `${assetUrl}#toolbar=0&navpanes=0&view=FitV`;
+            iframe.className = 'w-full h-full border-none';
+            iframe.style.minHeight = '550px';
+            iframe.title = item.title;
+            displayContainer.appendChild(iframe);
+            return;
         }
 
-        // Try files in order: PDF → PNG → JPG → embed verification URL
-        const pdfUrl = `${certBase}.pdf`;
-        const pngUrl = `${certBase}.png`;
-        const jpgUrl = `${certBase}.jpg`;
+        if (assetUrl) {
+            const image = new Image();
+            image.className = 'w-full h-full object-contain mx-auto';
+            image.style.maxHeight = '550px';
+            image.alt = item.title;
+            image.onload = () => {
+                if (!signal.aborted) displayContainer.replaceChildren(image);
+            };
+            image.onerror = () => {
+                if (signal.aborted) return;
+                const link = document.createElement('a');
+                link.href = item.url;
+                link.target = '_blank';
+                link.rel = 'noopener';
+                link.className = 'font-mono font-bold text-accent-orange underline';
+                link.textContent = 'Open verification link';
+                displayContainer.replaceChildren(link);
+            };
+            image.src = assetUrl;
+            return;
+        }
 
-        // Use fetch HEAD to check if local PDF exists, then render via iframe
-        fetch(pdfUrl, { method: 'HEAD' })
-            .then(res => {
-                if (res.ok) {
-                    // Local PDF exists — render with iframe, FitPage to show full document
-                    displayContainer.innerHTML = `<iframe src="${pdfUrl}#toolbar=0&navpanes=0&view=FitV" class="w-full h-full border-none" style="min-height:550px;" title="${item.title}"></iframe>`;
-                } else {
-                    throw new Error('No PDF');
-                }
-            })
-            .catch(() => {
-                // No local PDF — try PNG
-                const img = new Image();
-                img.onload = () => {
-                    img.className = 'w-full h-full object-contain mx-auto';
-                    img.style.maxHeight = '550px';
-                    img.alt = item.title;
-                    displayContainer.innerHTML = '';
-                    displayContainer.appendChild(img);
-                };
-                img.onerror = () => {
-                    // No PNG — try JPG
-                    const img2 = new Image();
-                    img2.onload = () => {
-                        img2.className = 'w-full h-full object-contain mx-auto';
-                        img2.style.maxHeight = '550px';
-                        img2.alt = item.title;
-                        displayContainer.innerHTML = '';
-                        displayContainer.appendChild(img2);
-                    };
-                    img2.onerror = () => {
-                        // No local file — embed the verification URL directly
-                        renderUrlEmbed();
-                    };
-                    img2.src = jpgUrl;
-                };
-                img.src = pngUrl;
-            });
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.className = 'font-mono font-bold text-accent-orange underline';
+        link.textContent = 'Open verification link';
+        displayContainer.appendChild(link);
     }
 
     function showSlide(index) {
